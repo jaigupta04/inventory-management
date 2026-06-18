@@ -1,0 +1,11 @@
+export const USER_ROLES = {
+  ADMIN: "ADMIN",
+  MEMBER: "MEMBER",
+};
+
+export const TRANSACTION_TYPES = {
+  INCREASE: "INCREASE",
+  DECREASE: "DECREASE",
+};
+
+export const RECENT_ACTIVITY_LIMIT = 5;

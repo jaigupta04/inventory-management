@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #101828;
+  background:
+    radial-gradient(circle at top left, rgba(252, 231, 243, 0.45), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(254, 240, 138, 0.35), transparent 25%),
+    #f7f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-slate-950;
+  }
+
+  body {
+    @apply text-slate-700;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[28px] border border-slate-200/80 bg-white/90 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur;
+  }
+
+  .panel-muted {
+    @apply rounded-[28px] border border-rose-100 bg-rose-50/80 shadow-[0_18px_60px_rgba(251,113,133,0.12)];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-slate-400 focus:ring-4 focus:ring-slate-100;
+  }
+
+  .table-cell {
+    @apply px-4 py-4 text-sm;
+  }
+}

@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionType {
+  INCREASE
+  DECREASE
+}
+
+model Product {
+  id                Int                    @id @default(autoincrement())
+  name              String
+  sku               String                 @unique
+  category          String
+  unitPrice         Decimal                @db.Decimal(10, 2)
+  stock             Int
+  lowStockThreshold Int
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  transactions      InventoryTransaction[]
+
+  @@index([sku], map: "products_sku_idx")
+  @@map("products")
+}
+
+model InventoryTransaction {
+  id            Int             @id @default(autoincrement())
+  productId     Int
+  changeAmount  Int
+  type          TransactionType
+  previousStock Int
+  newStock      Int
+  createdAt     DateTime        @default(now())
+  product       Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId], map: "inventory_transactions_product_id_idx")
+  @@map("inventory_transactions")
+}
